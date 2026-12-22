@@ -31,11 +31,9 @@
     }
   };
 
+  // La bannière suit la langue réellement affichée par la page (posée par main.js)
   function lang() {
-    var l;
-    try { l = localStorage.getItem('lang'); } catch (e) {}
-    if (!l) l = (document.documentElement.lang || 'fr');
-    return String(l).slice(0, 2) === 'en' ? 'en' : 'fr';
+    return String(document.documentElement.lang || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr';
   }
 
   function read() {
@@ -112,7 +110,7 @@
     p.textContent = t.body + ' ';
     var a = document.createElement('a');
     a.className = 'cookie-consent-link';
-    a.href = 'mentions-legales.html#cookies';
+    a.href = '/mentions-legales.html#cookies';
     a.textContent = t.more;
     p.appendChild(a);
     text.appendChild(h);

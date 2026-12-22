@@ -8,316 +8,10 @@
   'use strict';
 
   /* ──────────────────────────────────────────────
-     I18N (FR/EN)
+     I18N — dictionnaire anglais seulement.
+     Le français est dans le HTML (voir « Langue » plus bas).
      ────────────────────────────────────────────── */
   const I18N = {
-    fr: {
-      /* Meta */
-      'meta.title': "Création de site vitrine pour artisans et TPE dès 390 € — livré en 7 jours | Clicboost",
-      'meta.desc': 'Studio web freelance. Création de sites vitrines pro pour artisans et TPE partout en France, livrés en 7 jours dès 390 €. SEO local ciblé. Devis gratuit sous 24h.',
-
-      /* Brand */
-      'brand.name': 'Clic',
-
-      /* Nav */
-      'nav.works': 'Exemples',
-      'nav.servicespage': 'Services',
-      'nav.about': 'À propos',
-      'about.eyebrow': "À propos de Clicboost",
-      'about.h2.l1': "Derrière Clicboost, une seule personne —",
-      'about.h2.l2': "et c'est votre avantage.",
-      'about.role': "créateur de sites web, à Versailles",
-      'about.p1': "Je crée des sites vitrines pour artisans et TPE, partout en France. Pas d'intermédiaire : je dessine, je code, je mets en ligne.",
-      'about.p2': "Un site rapide, clair, qui ramène des clients. Vous validez chaque étape — le site est à vous à 100 %.",
-      'about.pt1': "Un interlocuteur unique, joignable directement",
-      'about.pt2': "Livré en 7 jours, sans mauvaise surprise",
-      'about.pt3': "Sites rapides, optimisés mobile et Google",
-      'about.pt4': "Entreprise française déclarée · SIRET vérifiable",
-      'about.cta': "Discutons de votre projet",
-      'about.sign': "EI Merouani · SIRET 10720502300016 · Versailles, France",
-      'nav.testi': "Garanties",
-      'pledge.title.l1': "Des garanties,",
-      'pledge.title.l2': "pas des promesses.",
-      'pledge.sub': "Clicboost démarre : plutôt que d'afficher de faux avis, voici des engagements concrets — écrits noir sur blanc dans chaque devis.",
-      'pledge.p1.title': "Maquette validée avant le code",
-      'pledge.p1.text': "Maquette taille réelle au jour 2-3. Je code après votre accord.",
-      'pledge.p2.title': "Livré en 7 jours",
-      'pledge.p2.text': "Le délai court dès la maquette validée. Il figure sur le devis.",
-      'pledge.p3.title': "Le site vous appartient à 100%",
-      'pledge.p3.text': "Code, domaine, accès : tout à votre nom. Zéro abonnement imposé.",
-      'pledge.p4.title': "Paiement en 2× sans frais",
-      'pledge.p4.text': "50 % à la commande. Le solde 30 jours plus tard par carte, ou à la livraison par virement.",
-      'pledge.note': "Vous serez parmi nos premiers clients — et les premiers avis publiés ici, avec un lien vérifiable vers Google.",
-      'nav.services': 'Tarifs',
-      'nav.contact': 'Contact',
-      'nav.cta': 'Devis gratuit',
-
-      /* Hero */
-      'hero.eyebrow': 'Partout en France · 100% en ligne',
-      'hero.h1.l1': "Votre site vitrine",
-      'hero.h1.em1': 'en 7 jours.',
-      'hero.sub': "Un site pro qui transforme les recherches Google en appels. Pour artisans et TPE.",
-      'hero.price.amount': "Dès 390 € TTC",
-      'hero.price.terms': 'Paiement en 2× sans frais',
-      'hero.cta1': 'Demander un devis gratuit',
-      'hero.stat3': "Voir les 8 démos",
-      'hero.scroll': 'Défiler',
-      'hero.avail': "Studio solo — places limitées chaque mois",
-      'hero.reply24': "à vous pour toujours",
-      /* Works */
-      'works.title.l1': "Exemples de sites",
-      'works.title.l2': "par métier",
-      'works.sub': "8 démonstrations Clicboost, une par métier : ce que vous auriez pour 390 à 890 €.",
-      'works.seo': "Site vitrine, référencement local : chaque démo est un vrai site en ligne.",
-      'work.demo': "Site démo",
-      'works.cta.text': "Votre métier mérite le même niveau de site.",
-      'works.cta.btn': "Demander mon devis gratuit",
-      'work.view': 'Voir le site',
-      'work.view.live': 'Voir le site live →',
-
-      /* Filtres */
-      'filter.all': 'Tous',
-      'filter.artisan': 'Artisanat',
-      'filter.services': 'Services Pros',
-      'filter.wellness': 'Bien-être',
-      'filter.commerce': 'Commerce',
-      'filter.health': 'Santé',
-
-      /* Work cards — descriptions */
-      'work.av.tag1': 'Électricien',
-      'work.av.tag2': 'Versailles',
-      'work.av.metric': "Devis 24h/24",
-      'work.av.desc': "Sur chantier, vous ratez des appels : le site prend les devis 24h/24.",
-      'work.av.result': "Formulaire de devis 24h/24 + optimisation Google locale",
-      'work.pd.tag1': 'VTC Premium',
-      'work.pd.tag2': 'Paris',
-      'work.pd.metric': 'Réservation 60s',
-      'work.pd.desc': "Le client haut de gamme juge en 8 secondes. Vidéo, RDV en 3 clics.",
-      'work.pd.result': "Hero vidéo cinéma + réservation en 3 étapes",
-      'work.me.tag1': 'Bien-être',
-      'work.me.tag2': 'Paris 8e',
-      'work.me.metric': "RDV en ligne",
-      'work.me.desc': "Le site retient dès le premier écran : vidéo immersive, RDV en ligne.",
-      'work.me.result': "Prise de RDV en ligne intégrée + design premium apaisant",
-      'work.ap.tag1': 'Plombier 24/7',
-      'work.ap.tag2': 'Paris',
-      'work.ap.metric': "Urgence 24/7",
-      'work.ap.desc': "Fuite à 23h : bouton d'urgence permanent, pages par arrondissement.",
-      'work.ap.result': "Bouton d'urgence permanent + pages par arrondissement",
-      'work.cl.tag1': 'Céramique',
-      'work.cl.tag2': 'Showroom Paris',
-      'work.cl.metric': "Design éditorial",
-      'work.cl.desc': "Chaque pièce présentée comme en galerie, loin des géants du web.",
-      'work.cl.result': "Design éditorial galerie + fiches produit soignées",
-      'work.vc.tag1': 'Clinique vétérinaire',
-      'work.vc.tag2': 'Paris 11e',
-      'work.vc.tag3': 'Nouveau',
-      'work.vc.metric': "Trilingue FR/EN/ES",
-      'work.vc.desc': "Site trilingue FR-EN-ES, RDV en 2 minutes, urgences 7j/7.",
-      'work.vc.result': "Trilingue FR/EN/ES + RDV en ligne en 2 minutes",
-      'work.mt.tag1':   'Coach sportif',
-      'work.mt.tag2':   'Paris 8e',
-      'work.mt.tag3':   'Nouveau',
-      'work.mt.metric': "Formulaire qualifiant",
-      'work.mt.desc': "Le formulaire pré-qualifie vos prospects avant le premier appel.",
-      'work.mt.result': "Formulaire qui pré-qualifie les prospects avant l'appel",
-      'work.mo.tag1':   'Salon coiffure',
-      'work.mo.tag2':   'Lyon 2ᵉ',
-      'work.mo.tag3':   'Nouveau',
-      'work.mo.metric': 'Éditorial premium',
-      'work.mo.desc': "Hero vidéo, galerie filtrée par coupe, RDV qui pré-qualifie.",
-      'work.mo.result': "Galerie filtrée par coupe + formulaire RDV qualifiant",
-      /* Témoignages */
-      'ctabar.cta': 'Devis gratuit — réponse 24h',
-      /* Services */
-      'services.title.l1': 'Choisissez votre',
-      'services.title.l2': 'formule',
-      'services.sub': "Un site rapide, pensé pour l'expérience utilisateur et le SEO local ciblé — conçu pour transformer vos visiteurs en clients. Partout en France.",
-      'services.stat.leads': "d'abonnement obligatoire",
-      'services.stat.delay': 'pour être en ligne',
-      'services.stat.mobile': 'mobile & rapide',
-      'services.stat.hidden': "paiement sans frais",
-      'services.compare': "Abonnement : 50 €/mois, 1 800 € sur 3 ans, jamais à vous. Ici : payé une fois, à vous.",
-      'services.p2.f6': "Textes rédigés avec vous",
-      'addons.eyebrow': 'Après la mise en ligne',
-      'addons.title': 'Faites vivre votre site',
-      'addons.sub': "Restez visible : à la carte, sans engagement, résiliable à tout moment.",
-      'addons.group.month': 'Abonnements mensuels',
-      'addons.group.oneoff': 'Options ponctuelles',
-      'addons.permonth': '/mois',
-      'addons.details': "Le détail complet →",
-      'calc.eyebrow': "Et si vous aviez un site ?",
-      'calc.title.l1': "Combien de clients",
-      'calc.title.l2': "votre site peut-il vous apporter ?",
-      'calc.sub': "Réglez les curseurs : estimation immédiate, volontairement prudente.",
-      'calc.metier': "Votre métier",
-      'calc.m.artisan': "Artisan du bâtiment",
-      'calc.m.plombier': "Plombier",
-      'calc.m.electricien': "Électricien",
-      'calc.m.coiffeur': "Coiffeur / salon",
-      'calc.m.vtc': "Chauffeur VTC",
-      'calc.m.commerce': "Commerçant",
-      'calc.m.autre': "Autre activité",
-      'calc.visitors': "Visiteurs mensuels sur votre site",
-      'calc.visitors.help': "Recherches locales, fiche Google, réseaux sociaux…",
-      'calc.conv': "Part des visiteurs qui vous contactent",
-      'calc.conv.help': "Un site bien conçu convertit 2 à 5 % de ses visiteurs.",
-      'calc.ticket': "Valeur moyenne d'un client",
-      'calc.ticket.help': "Ce que vous rapporte un client en moyenne.",
-      'calc.res.clients': "Nouveaux clients potentiels",
-      'calc.res.permonth': "/ mois",
-      'calc.res.ca.month': "CA supplémentaire estimé",
-      'calc.res.ca.year': "Soit sur un an",
-      'calc.res.payback': "Un site à 390 € serait rentabilisé en",
-      'calc.res.days': "jours",
-      'calc.cta': "Obtenir mon devis gratuit",
-      'calc.disclaimer': "Estimation indicative fondée sur des moyennes du secteur. Le résultat dépend de votre zone, de votre métier et de votre visibilité — ce n'est pas une promesse.",
-      'addons.maint.name': 'Maintenance simple',
-      'addons.maint.desc': 'Mises à jour, sauvegardes, sécurité et dépannage.',
-      'addons.maint.meta': "Point mensuel · dépannage sous 24-48h ouvrées",
-      'addons.maintplus.name': 'Maintenance + modifications',
-      'addons.maintplus.desc': 'Tout Maintenance, plus vos petites modifs de contenu chaque mois.',
-      'addons.maintplus.meta': "2 modifs de contenu/mois · traitées sous 48h",
-      'addons.seo.name': 'SEO local ciblé',
-      'addons.seo.desc': 'Remontez dans Google sur votre ville et vos mots-clés.',
-      'addons.seo.meta': "Rapport mensuel · premiers effets sous 2-3 mois",
-      'addons.seo.range': 'à 249 €',
-      'addons.gmb.name': 'Fiche Google Business',
-      'addons.gmb.desc': 'Gestion de votre fiche : avis, photos, posts, horaires.',
-      'addons.gmb.meta': "2 à 4 posts/mois · réponse aux avis sous 48h",
-      'addons.gmb.range': 'à 99 €',
-      'addons.social.name': 'Visibilité réseaux sociaux',
-      'addons.social.desc': 'Publications régulières pour rester présent et attirer des clients.',
-      'addons.social.meta': "4 publications/mois · calendrier validé ensemble",
-      'addons.page.name': 'Page supplémentaire',
-      'addons.page.desc': 'Une page en plus : services, galerie, blog, FAQ…',
-      'addons.page.range': 'à 150 €',
-      'addons.trad.name': 'Traduction FR / EN',
-      'addons.trad.desc': 'Votre site en anglais, pro et naturel.',
-      'addons.trad.range': 'à 250 €',
-      'addons.cta': 'Composer mon offre sur mesure',
-      'addons.note': 'Sans engagement · résiliable à tout moment',
-      'sr.recommended': 'Formule recommandée : ',
-
-      'services.p1.badge': 'Démarrage',
-      'services.p1.name': 'Essentiel',
-      'services.p1.tag': 'Site 1 page · livré en 7 jours',
-      'services.p1.f1': 'Site 1 page (landing)',
-      'services.p1.f2': 'Formulaire de contact',
-      'services.p1.f3': '100% mobile responsive',
-      'services.p1.f4': 'Mise en ligne sous 7 jours',
-      'services.p1.cta': 'Choisir Essentiel',
-
-      'services.p2.badge': 'Populaire',
-      'services.p2.name': 'Pro',
-      'services.p2.tag': "Site complet jusqu'à 5 pages · livré en 7 jours",
-      'services.p2.f1': "Jusqu'à 5 pages : accueil, services, tarifs, avis, contact",
-      'services.p2.f2': 'SEO local optimisé Google',
-      'services.p2.f3': "Fiche d'établissement Google",
-      'services.p2.f4': 'Hébergement 1ère année offerte',
-      'services.p2.f5': 'Formulaire + bouton WhatsApp',
-      'services.p2.cta': 'Choisir Pro',
-      'services.p2.guarantee': 'Devis gratuit sous 24h · Sans engagement',
-      'services.pay2x': 'Paiement en 2× sans frais',
-
-      'services.p3.badge': 'Tout inclus',
-      'services.p3.name': 'Premium',
-      'services.p3.tag': 'Pro + animations + maintenance',
-      'services.p3.f1': 'Tout Pro inclus',
-      'services.p3.f2': 'Animations sur mesure',
-      'services.p3.f3': 'Multilingue FR/EN',
-      'services.p3.f4': 'Module blog intégré',
-      'services.p3.f5': 'Maintenance 3 mois incluse',
-      'services.p3.cta': 'Choisir Premium',
-
-
-      /* Process */
-      'process.title.l1': 'Comment on travaille',
-      'process.title.l2': 'ensemble',
-      'process.sub': '4 étapes claires, de l\'échange initial à la mise en ligne.',
-      'process.s1.time': 'Brief gratuit (Jour 1)',
-      'process.s1.title': 'Brief gratuit',
-      'process.s1.text': "15 minutes d'échange, un plan clair — même sans travailler ensemble.",
-      'process.s2.time': 'Maquette (Jour 2-3)',
-      'process.s2.title': 'Maquette',
-      'process.s2.text': "Votre site en taille réelle. Vous validez tout avant que je code.",
-      'process.s3.time': 'Développement (Jour 4-6)',
-      'process.s3.title': 'Développement',
-      'process.s3.text': "Je code votre site : HTML propre, rapide, zéro dépendance inutile.",
-      'process.s4.time': 'Mise en ligne (Jour 7)',
-      'process.s4.title': 'Mise en ligne',
-      'process.s4.text': "Site en ligne + 30 min de formation. Vous modifiez tout vous-même.",
-      /* FAQ */
-      'faq.title.l1': 'Questions',
-      'faq.title.l2': 'fréquentes',
-      'faq.q1': 'En combien de temps mon site sera-t-il en ligne ?',
-      'faq.a1': "Votre site est en ligne en 7 jours calendaires après validation de la maquette. Pour la formule Essentiel, c'est souvent moins. Le délai démarre à la réception de votre contenu — et si vous n'avez ni textes ni photos, je m'en occupe avec vous.",
-      'faq.q2': 'Comment se passe le paiement ?',
-      'faq.a2': "50 % à la commande, 50 % ensuite, sans frais, sur toutes les formules. Par carte, la 2ᵉ mensualité est prélevée automatiquement 30 jours après la première. Par virement bancaire, vous réglez le solde à la livraison, une fois le site validé par vous.",
-      'faq.q3': "Qui s'occupe de l'hébergement et du nom de domaine ?",
-      'faq.a3': "Je m'occupe de tout. L'hébergement de la 1ère année est offert sur les formules Pro et Premium. Le nom de domaine peut être le vôtre ou acheté pour vous. À partir de la 2ème année, l'hébergement revient à environ 5 €/mois.",
-      'faq.q4': 'Puis-je modifier mon site moi-même après la livraison ?',
-      'faq.a4': "Oui : une formation de 30 minutes est incluse dans chaque formule. Vous apprenez à modifier vos textes, vos images et vos coordonnées sans toucher au code. Vous restez autonome.",
-      'faq.q5': 'Est-ce que le site sera visible sur Google ?',
-      'faq.a5': "Tous mes sites sont optimisés pour le référencement local dès la livraison : balises meta, Schema.org, sitemap, fiche Google Business (Pro et Premium). Vos clients vous trouvent quand ils cherchent votre métier dans votre ville.",
-      'faq.q6': 'Mon site sera-t-il adapté aux mobiles ?',
-      'faq.a6': "Oui, tous mes sites sont conçus en mobile-first : ils s'adaptent parfaitement au smartphone, à la tablette et à l'ordinateur. Environ 6 visiteurs sur 10 arrivent sur mobile — c'est ma priorité numéro un.",
-      'faq.q7': 'Que se passe-t-il si je veux changer quelque chose après la mise en ligne ?',
-      'faq.a7': "Les petites modifications (texte, photo, horaires) sont comprises pendant 1 mois après la livraison. Ensuite, vous choisissez : à l'heure (40 €) ou en abonnement maintenance dès 39 €/mois. La formule Premium inclut 3 mois de maintenance complète.",
-      'faq.q8': 'À qui appartient le site une fois livré ?',
-      'faq.a8': "Le site vous appartient à 100 % dès la livraison et le paiement final. Vous recevez tous les accès : hébergement, nom de domaine, code source. Aucun abonnement obligatoire.",
-      'faq.q9': "Je n'ai ni textes, ni logo, ni photos. C'est bloquant ?",
-      'faq.a9': "Non — c'est même le cas le plus fréquent. Les textes sont rédigés avec vous à partir d'un simple échange, et je sélectionne des visuels professionnels libres de droits en attendant vos photos. Vous validez tout avant la mise en ligne.",
-      'faq.q10': "Les abonnements (maintenance, SEO…) sont-ils obligatoires ?",
-      'faq.a10': "Non. Votre site fonctionne parfaitement sans aucun abonnement. Les services mensuels sont optionnels, sans engagement et résiliables à tout moment — le site reste à vous, quoi qu'il arrive.",
-      'faq.q11': "Quelle différence avec les offres de sites par abonnement ?",
-      'faq.a11': "Avec un abonnement, vous louez votre site : si vous arrêtez de payer, il disparaît. Chez Clicboost, vous l'achetez une fois (390 à 890 €) et il vous appartient définitivement — code, domaine et accès inclus. Sur 3 ans, un abonnement à 50 €/mois coûte plus de 1 800 €.",
-      /* Contact */
-      'contact.title.l1': 'Parlons de',
-      'contact.title.l2': 'votre projet',
-      'contact.sub': 'Devis gratuit sous 24h. Sans engagement.',
-      'contact.alts.title': 'Ou contactez-moi directement',
-      'contact.alt.email.label': 'Email direct',
-      'contact.alt.phone.label': 'Téléphone',
-      'contact.alt.wa.label': 'WhatsApp',
-      'contact.alt.wa.text': 'Réponse rapide',
-      'contact.alt.cal.label': "Réserver un appel gratuit",
-      'contact.alt.cal.text': "15 minutes, sans engagement",
-      /* Formulaire */
-      'form.label.name': 'Votre nom *',
-      'form.label.email': 'Votre email *',
-      'form.label.phone': 'Téléphone',
-      'form.label.plan': 'Type de projet',
-      'form.label.message': 'Votre projet *',
-      'form.plan.choose': 'Choisir une formule',
-      'services.ttc': 'TTC',
-      'form.plan.essentiel': 'Essentiel — 390 €',
-      'form.plan.pro': 'Pro — 590 €',
-      'form.plan.premium': 'Premium — 890 €',
-      'form.plan.custom': 'Sur-mesure',
-      'form.plan.seo': "SEO local — dès 149 €/mois",
-      'form.plan.maint': "Maintenance — dès 39 €/mois",
-      'form.plan.gmb': "Fiche Google Business — dès 49 €/mois",
-      'form.plan.social': "Réseaux sociaux — 39 €/mois",
-      'form.error.send': "L'envoi n'a pas abouti. Réessayez, ou écrivez-moi directement :",
-      'form.submit': 'Recevoir mon devis gratuit',
-      'form.reassure': '✓ Gratuit · ✓ Réponse sous 24h · ✓ Sans engagement',
-      'form.success.title': "C'est bien reçu !",
-      'form.success.text': "Vous recevrez sous 24h ouvrées un e-mail de contact@clicboost.fr avec un devis chiffré et des recommandations concrètes. Urgent ? Écrivez-moi sur WhatsApp.",
-      'form.error.required': 'Ce champ est obligatoire.',
-      'form.error.email': 'Adresse email invalide.',
-
-      /* À propos */
-      /* Footer */
-      'footer.tag': 'Studio indépendant · Partout en France',
-      'footer.rights': 'Tous droits réservés',
-      'footer.legal': 'Mentions légales',
-      'footer.cookies': 'Gestion des cookies',
-      'footer.legalid': 'EI Merouani — SIRET 10720502300016',
-      'footer.avail': "Places limitées chaque mois · Partout en France",
-      'footer.response': 'Réponse sous 24h',
-    },
-
     en: {
       /* Meta */
       'meta.title': "Showcase website design for tradespeople & SMBs from €390 — delivered in 7 days | Clicboost",
@@ -379,8 +73,26 @@
       'work.demo': "Demo site",
       'works.cta.text': "Your trade deserves the same level of website.",
       'works.cta.btn': "Request my free quote",
+      'metiers.title': "A website built for your trade",
+      'metiers.all': "All trades",
+      'metiers.artisan': "Tradesperson",
+      'metiers.plombier': "Plumber",
+      'metiers.electricien': "Electrician",
+      'metiers.macon': "Mason",
+      'metiers.couvreur': "Roofer",
+      'metiers.peintre': "Painter",
+      'metiers.menuisier': "Joiner",
+      'metiers.paysagiste': "Landscaper",
+      'metiers.serrurier': "Locksmith",
+      'metiers.coiffeur': "Hair salon",
+      'metiers.institut_beaute': "Beauty salon",
+      'metiers.restaurant': "Restaurant",
+      'metiers.coach_sportif': "Personal trainer",
+      'metiers.vtc': "Private driver",
+      'metiers.taxi': "Taxi",
+      'metiers.auto_entrepreneur': "Sole trader",
       'work.view': 'View site',
-      'work.view.live': 'View live site →',
+      'work.view.live': 'View live site',
 
       /* Filtres */
       'filter.all': 'All',
@@ -626,38 +338,68 @@
     }
   };
 
-  /* ── Appliquer la langue ── */
-  const getLang = () => localStorage.getItem('lang') || (navigator.language.startsWith('en') ? 'en' : 'fr');
+  /* ── Langue ──
+     Le français affiché est celui du HTML : c'est la version que lisent Google
+     et les visiteurs. Le dictionnaire ne sert qu'à passer en anglais, et
+     seulement quand le visiteur le demande. Avant, la langue du navigateur
+     décidait : Googlebot, qui s'annonce en anglais, recevait la page en anglais. */
+  const LANG_KEY = 'cb-lang';
+  const langButtons = Array.from(document.querySelectorAll('.lang-toggle button'));
+  const i18nNodes = Array.from(document.querySelectorAll('[data-i18n]'));
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const translatesMeta = document.documentElement.getAttribute('data-i18n-meta') !== 'off';
+
+  // Français d'origine, relevé une seule fois avant toute traduction
+  const frenchText = new Map(i18nNodes.map(el => [el, el.textContent]));
+  const frenchMeta = Object.freeze({
+    title: document.title,
+    desc: metaDesc ? metaDesc.getAttribute('content') : ''
+  });
+
+  const readStoredLang = () => {
+    try { return localStorage.getItem(LANG_KEY); } catch (e) { return null; }
+  };
+  const storeLang = (lang) => {
+    // Stockage refusé (navigation privée) : le choix vaut pour la page en cours
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* voir ci-dessus */ }
+  };
+  // Ancienne clé : elle retenait la langue devinée, pas un choix du visiteur
+  try { localStorage.removeItem('lang'); } catch (e) { /* stockage indisponible */ }
+
+  // L'anglais ne s'applique que sur une page qui propose le sélecteur
+  const getLang = () => (langButtons.length > 0 && readStoredLang() === 'en' ? 'en' : 'fr');
 
   const applyLang = (lang) => {
-    const dict = I18N[lang] || I18N.fr;
+    const dict = lang === 'en' ? I18N.en : null;
     document.documentElement.lang = lang;
-    // Les pages avec leur propre <title>/description SEO (services) désactivent l'override
-    if (document.documentElement.getAttribute('data-i18n-meta') !== 'off') {
-      document.title = dict['meta.title'];
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) metaDesc.setAttribute('content', dict['meta.desc']);
+
+    if (translatesMeta) {
+      document.title = dict ? dict['meta.title'] : frenchMeta.title;
+      if (metaDesc) metaDesc.setAttribute('content', dict ? dict['meta.desc'] : frenchMeta.desc);
     }
 
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key] != null) el.textContent = dict[key];
+    i18nNodes.forEach(el => {
+      const translated = dict ? dict[el.getAttribute('data-i18n')] : null;
+      el.textContent = translated != null ? translated : frenchText.get(el);
     });
 
-    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    langButtons.forEach(btn => {
       const isOn = btn.dataset.lang === lang;
       btn.classList.toggle('on', isOn);
       btn.setAttribute('aria-pressed', String(isOn));
     });
-
-    localStorage.setItem('lang', lang);
   };
 
-  document.querySelectorAll('.lang-toggle button').forEach(btn => {
-    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  langButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang === 'en' ? 'en' : 'fr';
+      storeLang(lang);
+      applyLang(lang);
+    });
   });
 
-  applyLang(getLang());
+  // En français il n'y a rien à réécrire : le HTML est déjà la bonne version
+  if (getLang() === 'en') applyLang('en');
 
   /* ──────────────────────────────────────────────
      DARK MODE TOGGLE — persisté localStorage
@@ -665,15 +407,20 @@
   const html = document.documentElement;
   const themeToggle = document.getElementById('themeToggle');
 
+  // Le stockage peut être bloqué par le navigateur : le thème s'applique quand même, sans être mémorisé.
+  const readStoredTheme = () => {
+    try { return localStorage.getItem('lb-theme'); } catch (e) { return null; }
+  };
+
   const getTheme = () => {
-    const stored = localStorage.getItem('lb-theme');
+    const stored = readStoredTheme();
     if (stored) return stored;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   };
 
   const applyTheme = (theme) => {
     html.setAttribute('data-theme', theme);
-    localStorage.setItem('lb-theme', theme);
+    try { localStorage.setItem('lb-theme', theme); } catch (e) { /* stockage indisponible : thème non mémorisé */ }
     if (themeToggle) {
       themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
       themeToggle.setAttribute('aria-label',
@@ -1148,17 +895,17 @@
 
   if (contactForm) {
     const requiredFields = contactForm.querySelectorAll('[required]');
-    const lang = () => document.documentElement.lang || 'fr';
-    const dict = () => I18N[lang()] || I18N.fr;
+    // Texte d'interface : l'anglais si la page est affichée en anglais, sinon le français fourni
+    const t = (key, french) => (document.documentElement.lang === 'en' && I18N.en[key] != null ? I18N.en[key] : french);
 
     const validateField = (field) => {
       const errorEl = document.getElementById(field.id + '-error');
       if (!errorEl) return true;
       let error = '';
       if (!field.value.trim()) {
-        error = dict()['form.error.required'] || 'Ce champ est obligatoire.';
+        error = t('form.error.required', 'Ce champ est obligatoire.');
       } else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
-        error = dict()['form.error.email'] || 'Adresse email invalide.';
+        error = t('form.error.email', 'Adresse email invalide.');
       }
       errorEl.textContent = error;
       field.setAttribute('aria-invalid', error ? 'true' : 'false');
@@ -1234,7 +981,7 @@
           /* Échec réseau/serveur : on rend la main et on propose un canal direct */
           if (submitBtn) {
             submitBtn.disabled = false;
-            if (submitLabel) submitLabel.textContent = dict()['form.submit'] || 'Recevoir mon devis gratuit';
+            if (submitLabel) submitLabel.textContent = t('form.submit', frenchText.get(submitLabel) || 'Recevoir mon devis gratuit');
           }
           if (sendError) sendError.hidden = false;
         });

@@ -44,7 +44,8 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Instrument+Serif:ital@0;1&family=Inter:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Instrument+Serif:ital@0;1&family=Inter:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
 
-<link rel="stylesheet" href="assets/css/styles.css?v=25" />
+<link rel="stylesheet" href="assets/css/styles.css?v=26" />
+<noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -94,7 +95,7 @@
   .pay-badge.dark { background:#1a1a1e; color:#fff; border-color:rgba(255,255,255,.14); }
   .pay-badge .visa { font-style:italic; font-weight:900; color:#1A1F71; letter-spacing:.02em; font-size:14px; }
   .pay-badge .cb { font-weight:900; background:linear-gradient(120deg,#1B4F9C,#2BA84A); -webkit-background-clip:text; background-clip:text; color:transparent; font-size:13.5px; }
-  .pay-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:1080px; margin:0 auto; }
+  .pay-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; max-width:1080px; margin:0 auto; }
   .pay-card { position:relative; border:1px solid var(--border); border-radius:var(--r-xl,20px);
     padding:28px 24px; background:rgba(127,127,127,.05); display:flex; flex-direction:column; gap:10px; }
   .pay-card.pop { border-color:var(--accent); box-shadow:0 24px 60px -30px rgba(245,197,24,.35); }
@@ -104,7 +105,7 @@
   .pay-price { font-size:clamp(30px,3.4vw,40px); font-weight:800; letter-spacing:-.02em; }
   .pay-price small { font-size:14px; font-weight:600; color:var(--fg-3); letter-spacing:0; }
   .pay-desc { font-size:13.5px; color:var(--fg-3); min-height:38px; }
-  .pay-card .btn { justify-content:center; width:100%; }
+  .pay-card .btn { justify-content:center; width:100%; white-space:normal; text-align:center; }
   .pay-or { text-align:center; font-size:12px; color:var(--fg-3); font-family:var(--font-mono);
     display:flex; align-items:center; gap:10px; margin-top:4px; }
   .pay-or::before, .pay-or::after { content:""; flex:1; height:1px; background:var(--border); }
@@ -124,7 +125,7 @@
   [data-theme="light"] .pay-trust-item .ti { color:#806409; }
   .pay-trust-item h3 { font-size:14.5px; margin-bottom:5px; }
   .pay-trust-item p { font-size:12.5px; color:var(--fg-3); line-height:1.5; }
-  @media (max-width:900px) { .pay-grid { grid-template-columns:1fr; max-width:460px; }
+  @media (max-width:900px) { .pay-grid { grid-template-columns:minmax(0,1fr); max-width:460px; }
     .pay-trust { grid-template-columns:repeat(2,1fr); } }
   @media (max-width:560px) { .pay-trust { grid-template-columns:1fr; }
     .pay-abo .btn { width:100%; justify-content:center; } .pay-abo .p { margin-left:0; } }
@@ -273,12 +274,19 @@
         <a href="reseaux-sociaux.html">Réseaux sociaux</a>
       </nav>
       <nav class="footer-services footer-metiers" aria-label="Sites par métier">
+        <a href="sites-par-metier.html">Sites par métier</a>
+        <a href="site-internet-artisan.html">Site artisan</a>
         <a href="site-internet-plombier.html">Site plombier</a>
         <a href="site-internet-electricien.html">Site électricien</a>
+        <a href="site-internet-macon.html">Site maçon</a>
         <a href="site-internet-coiffeur.html">Site coiffeur</a>
+        <a href="site-internet-restaurant.html">Site restaurant</a>
         <a href="site-internet-vtc.html">Site VTC</a>
-        <a href="site-internet-artisan.html">Site artisan</a>
         <a href="creation-site-internet-versailles.html">Site internet Versailles</a>
+      </nav>
+      <nav class="footer-services footer-guides" aria-label="Guides">
+        <a href="prix-site-internet.html">Prix d'un site internet</a>
+        <a href="creer-fiche-google-business.html">Créer sa fiche Google Business</a>
       </nav>
 
       <div class="footer-links">
@@ -294,7 +302,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=25" defer></script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/main.js?v=26" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </body>
 </html>
