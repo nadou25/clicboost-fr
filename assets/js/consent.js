@@ -2,8 +2,8 @@
    Clicboost — Bandeau de consentement (cookies & mesure d'audience)
    Autonome : fonctionne sur toutes les pages (home + mentions).
    - Mémoire du choix : localStorage « cb-consent » (accepted | refused)
-   - Google Analytics en Consent Mode v2 : balise présente sur toutes les pages
-     mais « denied » par défaut (aucun cookie) ; passe en « granted » à l'acceptation
+   - Google Analytics en Consent Mode v2 : « denied » par défaut ; la bibliothèque
+     gtag.js n'est téléchargée qu'après acceptation (aucune requête vers Google avant)
    - Les préférences fonctionnelles (thème, langue) restent exemptées
    - Réouvrable via tout élément [data-cb-open-consent]
    ============================================================ */
@@ -45,9 +45,25 @@
     try { localStorage.setItem(KEY, v); } catch (e) {}
   }
 
+  var GA_ID = 'G-4MEBVWBRNJ';
+  var gaLoaded = false;
+
+  // La bibliothèque Google n'est téléchargée qu'après acceptation :
+  // avant, aucune requête ne part vers Google (le <head> ne contient qu'une file d'attente locale).
+  function loadAnalytics() {
+    if (gaLoaded) return;
+    gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    s.onerror = function () { gaLoaded = false; };
+    document.head.appendChild(s);
+  }
+
   // gtag est initialisé dans le <head> (Consent Mode, « denied » par défaut).
-  // Ici on ne fait que mettre à jour l'état du consentement.
+  // Ici on met à jour l'état du consentement, puis on charge la mesure si elle est acceptée.
   function updateConsent(granted) {
+    if (granted) loadAnalytics();
     try {
       if (window.gtag) window.gtag('consent', 'update', {
         analytics_storage: granted ? 'granted' : 'denied'

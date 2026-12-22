@@ -46,7 +46,7 @@
       'pledge.p3.title': "Le site vous appartient à 100%",
       'pledge.p3.text': "Code, domaine, accès : tout à votre nom. Zéro abonnement imposé.",
       'pledge.p4.title': "Paiement en 2× sans frais",
-      'pledge.p4.text': "50 % à la commande, 50 % au site en ligne, validé par vous.",
+      'pledge.p4.text': "50 % à la commande. Le solde 30 jours plus tard par carte, ou à la livraison par virement.",
       'pledge.note': "Vous serez parmi nos premiers clients — et les premiers avis publiés ici, avec un lien vérifiable vers Google.",
       'nav.services': 'Tarifs',
       'nav.contact': 'Contact',
@@ -253,7 +253,7 @@
       'faq.q1': 'En combien de temps mon site sera-t-il en ligne ?',
       'faq.a1': "Votre site est en ligne en 7 jours calendaires après validation de la maquette. Pour la formule Essentiel, c'est souvent moins. Le délai démarre à la réception de votre contenu — et si vous n'avez ni textes ni photos, je m'en occupe avec vous.",
       'faq.q2': 'Comment se passe le paiement ?',
-      'faq.a2': "50 % à la commande, 50 % à la livraison — une fois le site validé par vous. Paiement en 2× sans frais sur toutes les formules, par virement bancaire ou PayPal.",
+      'faq.a2': "50 % à la commande, 50 % ensuite, sans frais, sur toutes les formules. Par carte, la 2ᵉ mensualité est prélevée automatiquement 30 jours après la première. Par virement bancaire, vous réglez le solde à la livraison, une fois le site validé par vous.",
       'faq.q3': "Qui s'occupe de l'hébergement et du nom de domaine ?",
       'faq.a3': "Je m'occupe de tout. L'hébergement de la 1ère année est offert sur les formules Pro et Premium. Le nom de domaine peut être le vôtre ou acheté pour vous. À partir de la 2ème année, l'hébergement revient à environ 5 €/mois.",
       'faq.q4': 'Puis-je modifier mon site moi-même après la livraison ?',
@@ -279,6 +279,7 @@
       'contact.alts.title': 'Ou contactez-moi directement',
       'contact.alt.email.label': 'Email direct',
       'contact.alt.phone.label': 'Téléphone',
+      'contact.alt.tel.label': 'Appeler',
       'contact.alt.wa.label': 'WhatsApp',
       'contact.alt.wa.text': 'Réponse rapide',
       'contact.alt.cal.label': "Réserver un appel gratuit",
@@ -353,7 +354,7 @@
       'pledge.p3.title': "The site is 100% yours",
       'pledge.p3.text': "Code, domain, access: all in your name. No forced subscription.",
       'pledge.p4.title': "Split payment at no cost",
-      'pledge.p4.text': "50% on order, 50% once the site is live and approved.",
+      'pledge.p4.text': "50% on order. The balance 30 days later by card, or at delivery by bank transfer.",
       'pledge.note': "You will be among our first clients — and the first reviews published here, with a verifiable Google link.",
       'nav.services': 'Pricing',
       'nav.contact': 'Contact',
@@ -560,7 +561,7 @@
       'faq.q1': 'How soon will my site go live?',
       'faq.a1': "Your site is live within 7 calendar days after mockup approval — often sooner for the Essential plan. The clock starts when I receive your content, and if you have no text or photos, I handle it with you.",
       'faq.q2': 'How does payment work?',
-      'faq.a2': "50% when you order, 50% at delivery — once you have approved the site. Split payment at no extra cost on all plans, by bank transfer or PayPal.",
+      'faq.a2': "50% when you order, 50% later, at no extra cost, on all plans. By card, the second instalment is charged automatically 30 days after the first. By bank transfer, you pay the balance at delivery, once you have approved the site.",
       'faq.q3': 'Who handles hosting and the domain name?',
       'faq.a3': "I take care of everything. First-year hosting is included with Pro and Premium. The domain can be yours or purchased for you. From year 2, hosting costs about €5/month.",
       'faq.q4': 'Can I edit my site myself after delivery?',
@@ -586,6 +587,7 @@
       'contact.alts.title': 'Or reach out directly',
       'contact.alt.email.label': 'Direct email',
       'contact.alt.phone.label': 'Phone',
+      'contact.alt.tel.label': 'Call',
       'contact.alt.wa.label': 'WhatsApp',
       'contact.alt.wa.text': 'Fast reply',
       'contact.alt.cal.label': "Book a free call",
@@ -1003,16 +1005,19 @@
      ────────────────────────────────────────────── */
   const ctaBar = document.getElementById('ctaBarMobile');
   const heroSection = document.getElementById('hero');
+  const setCtaBar = (show) => {
+    ctaBar.classList.toggle('show', show);
+    ctaBar.setAttribute('aria-hidden', String(!show));
+    document.body.classList.toggle('has-cta-bar', show);
+  };
   if (ctaBar && heroSection && 'IntersectionObserver' in window) {
     const ioBar = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const show = !entry.isIntersecting;
-        ctaBar.classList.toggle('show', show);
-        ctaBar.setAttribute('aria-hidden', String(!show));
-        document.body.classList.toggle('has-cta-bar', show);
-      });
+      entries.forEach(entry => setCtaBar(!entry.isIntersecting));
     }, { threshold: 0 });
     ioBar.observe(heroSection);
+  } else if (ctaBar) {
+    // Pages sans hero (services, métiers, paiement) : la barre reste visible en permanence
+    setCtaBar(true);
   }
 
   /* ──────────────────────────────────────────────
