@@ -2578,16 +2578,6 @@ html { interpolate-size: allow-keywords; }
   color: #fff;
   box-shadow: 0 6px 16px -6px rgba(37, 211, 102, 0.5);
 }
-.cta-bar-tel {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px; height: 46px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--fg);
-  color: var(--bg);
-}
 .pay-cgv {
   margin: 28px auto 0;
   text-align: center;
